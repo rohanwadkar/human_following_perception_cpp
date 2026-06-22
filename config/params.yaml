@@ -1,0 +1,26 @@
+# ============================================================
+# Human Following Perception Stack (C++) — Parameter File
+# ============================================================
+# All tunable values live here. No recompilation needed when
+# changing these — just restart the nodes.
+
+perception_node:
+  ros__parameters:
+    camera_index:  0                               # webcam index (0=default, 1=external)
+    prototxt_path: MobileNetSSD_deploy.prototxt    # full path or filename if in working dir
+    model_path:    MobileNetSSD_deploy.caffemodel  # full path or filename if in working dir
+    confidence:    0.45                            # detection confidence threshold [0, 1]
+    frame_width:   640                             # capture width in pixels
+    frame_height:  480                             # capture height in pixels
+
+tracker_node:
+  ros__parameters:
+    # These are compile-time constants in perception_types.hpp but listed
+    # here for documentation. Override via rclcpp parameters if you add
+    # declare_parameter() calls for them.
+    iou_threshold: 0.25   # min IoU to match detection to existing track
+    max_miss:      10     # frames without match before track is deleted
+
+publisher_node:
+  ros__parameters:
+    frame_id: camera_frame   # RViz fixed frame — must match rviz config

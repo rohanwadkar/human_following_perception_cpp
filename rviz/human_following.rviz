@@ -1,0 +1,57 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Selection
+    Name: Selection
+  - Class: rviz_common/Views
+    Name: Views
+
+Visualization Manager:
+  Class: ""
+  Displays:
+
+    # ── Live annotated webcam feed ──────────────────────────────────────────
+    - Class: rviz_default_plugins/Image
+      Name: Webcam Feed
+      Topic:
+        Value: /perception/image_raw
+        Depth: 5
+      Enabled: true
+
+    # ── Green/Cyan cubes for ALL tracked persons ────────────────────────────
+    - Class: rviz_default_plugins/MarkerArray
+      Name: All Tracks
+      Topic:
+        Value: /output/all_markers
+        Depth: 5
+      Enabled: true
+
+    # ── Red cube for the SELECTED TARGET ───────────────────────────────────
+    - Class: rviz_default_plugins/Marker
+      Name: Target Marker
+      Topic:
+        Value: /output/target_marker
+        Depth: 5
+      Enabled: true
+
+    # ── Floating text HUD: ID / Position / Distance / Velocity ─────────────
+    - Class: rviz_default_plugins/Marker
+      Name: Target Label
+      Topic:
+        Value: /output/text_marker
+        Depth: 5
+      Enabled: true
+
+  Global Options:
+    Background Color: 30; 30; 30
+    Fixed Frame: camera_frame
+    Frame Rate: 30
+
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Top-Down View
+      Near Clip Distance: 0.01
+      Scale: 100
+      X: 0
+      Y: 3
